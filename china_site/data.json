@@ -1,0 +1,77 @@
+[
+  {"title":"软件开发工程师","category":"信息技术","jobs":7500000,"pay":220000,"education":"本科","ai_productivity":9,"ai_benefit_rationale":"AI编程助手（Copilot等）可使开发效率提升2-5倍，代码生成、调试、测试全面加速。会用AI的开发者产出远超传统开发者。","valuable_profile":"精通Prompt Engineering、熟悉AI辅助开发工具链、具备系统架构设计能力的全栈工程师"},
+  {"title":"数据分析师","category":"信息技术","jobs":3200000,"pay":180000,"education":"本科","ai_productivity":9,"ai_benefit_rationale":"AI可自动生成SQL、数据可视化和分析报告，让分析师从数据处理转向洞察发现，效率提升3-5倍。","valuable_profile":"懂业务逻辑、擅长用AI工具快速建模并讲好数据故事的复合型人才"},
+  {"title":"产品经理","category":"信息技术","jobs":2800000,"pay":250000,"education":"本科","ai_productivity":8,"ai_benefit_rationale":"AI可辅助市场研究、PRD撰写、原型生成、用户反馈分析，大幅提升从需求到方案的转化速度。","valuable_profile":"能用AI快速验证假设、深谙用户心理、具备技术理解力的策略型PM"},
+  {"title":"UI/UX设计师","category":"信息技术","jobs":1800000,"pay":190000,"education":"本科","ai_productivity":8,"ai_benefit_rationale":"AI设计工具可快速生成多方案、自动切图、生成设计系统，设计师可更专注创意和用户体验。","valuable_profile":"审美出众、熟练运用AI设计工具（Midjourney/Figma AI）、懂交互逻辑的设计师"},
+  {"title":"网络与信息安全工程师","category":"信息技术","jobs":1500000,"pay":230000,"education":"本科","ai_productivity":7,"ai_benefit_rationale":"AI可自动检测漏洞、分析威胁日志、生成安全报告，但核心判断和应急响应仍依赖人类经验。","valuable_profile":"精通AI安全攻防、能利用AI实现自动化威胁检测的安全专家"},
+  {"title":"系统运维工程师","category":"信息技术","jobs":2000000,"pay":160000,"education":"大专","ai_productivity":7,"ai_benefit_rationale":"AI辅助自动化运维（AIOps）、故障诊断和容量规划，让单人可管理更大规模系统。","valuable_profile":"熟悉AIOps平台、能编写自动化脚本、具备云原生运维能力的工程师"},
+  {"title":"测试工程师","category":"信息技术","jobs":1600000,"pay":150000,"education":"本科","ai_productivity":8,"ai_benefit_rationale":"AI可自动生成测试用例、执行回归测试、分析覆盖率，测试效率提升3倍以上。","valuable_profile":"能设计AI驱动的测试框架、擅长自动化测试策略的质量工程师"},
+  {"title":"算法工程师","category":"信息技术","jobs":800000,"pay":350000,"education":"硕士","ai_productivity":8,"ai_benefit_rationale":"AI工具可加速模型实验、超参搜索、论文阅读和代码实现，研究到落地周期大幅缩短。","valuable_profile":"数学功底深厚、能将前沿研究快速工程化、精通MLOps的AI工程师"},
+
+  {"title":"内容运营/新媒体编辑","category":"传媒与内容","jobs":4500000,"pay":120000,"education":"本科","ai_productivity":9,"ai_benefit_rationale":"AI可批量生成文案、标题、摘要、SEO优化内容，运营者从写作执行转向策略规划和创意把控。","valuable_profile":"具备内容策略眼光、擅长AI+人工协作产出高质量内容、数据驱动的运营人才"},
+  {"title":"视频制作/剪辑师","category":"传媒与内容","jobs":2500000,"pay":130000,"education":"大专","ai_productivity":8,"ai_benefit_rationale":"AI可自动剪辑、生成字幕、调色、甚至根据脚本生成视频片段，制作效率翻倍。","valuable_profile":"创意导向、熟练使用AI视频工具（Runway/剪映AI）、懂叙事节奏的创作者"},
+  {"title":"平面设计师","category":"传媒与内容","jobs":3000000,"pay":100000,"education":"大专","ai_productivity":8,"ai_benefit_rationale":"AI设计工具可秒级生成海报、Logo、插画，设计师产出量可提升5倍以上。","valuable_profile":"有独特审美风格、能用AI工具快速迭代方案、懂品牌调性的创意设计师"},
+  {"title":"翻译/口译","category":"传媒与内容","jobs":600000,"pay":110000,"education":"本科","ai_productivity":9,"ai_benefit_rationale":"机器翻译已高度成熟，AI将翻译效率提升5-10倍，译者角色转向审校和本地化策略。","valuable_profile":"精通专业领域术语、擅长AI翻译+人工润色工作流、具备跨文化沟通能力的语言专家"},
+  {"title":"记者/编辑","category":"传媒与内容","jobs":800000,"pay":140000,"education":"本科","ai_productivity":7,"ai_benefit_rationale":"AI辅助信息检索、稿件初稿生成、事实核查，但深度调查和独立判断仍不可替代。","valuable_profile":"具备深度调查能力、善用AI做信息整合与快速写作、有独立观点的新闻人"},
+  {"title":"广告策划/文案","category":"传媒与内容","jobs":2000000,"pay":130000,"education":"本科","ai_productivity":8,"ai_benefit_rationale":"AI可批量生成广告文案变体、A/B测试方案，策划人员可更专注创意策略和消费者洞察。","valuable_profile":"洞察消费者心理、能驾驭AI批量产出创意并精选最优方案的策略型文案"},
+
+  {"title":"会计/审计","category":"金融与商业","jobs":15000000,"pay":100000,"education":"本科","ai_productivity":8,"ai_benefit_rationale":"AI可自动处理凭证、对账、生成报表、异常检测，会计效率可提升3-5倍。","valuable_profile":"精通财务分析、能设计AI自动化财务流程、具备管理会计视角的高级会计师"},
+  {"title":"金融分析师","category":"金融与商业","jobs":1500000,"pay":300000,"education":"本科","ai_productivity":8,"ai_benefit_rationale":"AI可自动抓取财报、生成行业研报初稿、做量化回测，分析效率大幅提升。","valuable_profile":"具备独立投研判断力、能用AI工具构建量化模型和快速研报的复合型分析师"},
+  {"title":"银行柜员/客服","category":"金融与商业","jobs":3500000,"pay":80000,"education":"大专","ai_productivity":6,"ai_benefit_rationale":"AI客服可处理70%常规咨询，但复杂业务办理和情感沟通仍需人工。","valuable_profile":"善于处理复杂客诉、具备理财顾问能力、能与AI客服互补的服务专家"},
+  {"title":"保险精算/核保","category":"金融与商业","jobs":500000,"pay":280000,"education":"本科","ai_productivity":7,"ai_benefit_rationale":"AI可加速风险建模、自动核保、欺诈检测，精算师可专注模型创新和策略制定。","valuable_profile":"数学与编程双强、能构建AI风控模型、具备创新精算方法论的专业人才"},
+  {"title":"企业管理/咨询","category":"金融与商业","jobs":3000000,"pay":250000,"education":"硕士","ai_productivity":7,"ai_benefit_rationale":"AI辅助市场调研、竞争分析、方案生成，咨询师可更快交付高质量洞察。","valuable_profile":"强逻辑与沟通力、擅长利用AI工具做快速调研和方案生成的战略顾问"},
+  {"title":"人力资源","category":"金融与商业","jobs":4000000,"pay":120000,"education":"本科","ai_productivity":7,"ai_benefit_rationale":"AI可自动筛选简历、生成JD、分析员工数据，HR可更专注于组织发展和人才策略。","valuable_profile":"懂组织发展、能用AI驱动人才决策、具备数据分析能力的战略型HR"},
+  {"title":"市场营销","category":"金融与商业","jobs":5000000,"pay":140000,"education":"本科","ai_productivity":8,"ai_benefit_rationale":"AI可自动化投放优化、用户画像分析、内容生成，营销ROI可显著提升。","valuable_profile":"数据驱动、精通AI营销工具栈（智能投放+AI文案+自动化营销）的增长型人才"},
+  {"title":"法务/律师","category":"金融与商业","jobs":800000,"pay":200000,"education":"本科","ai_productivity":7,"ai_benefit_rationale":"AI可快速检索案例、起草合同、审查文件，法律工作中的文书处理效率提升3倍。","valuable_profile":"法律功底扎实、善用AI法律工具做高效文书和案例研究的复合型律师"},
+
+  {"title":"中小学教师","category":"教育与培训","jobs":12000000,"pay":95000,"education":"本科","ai_productivity":6,"ai_benefit_rationale":"AI可辅助备课、自动批改作业、生成个性化教案，但教学的人际互动和育人本质不变。","valuable_profile":"善用AI辅助教学设计、能实施个性化教育、具备情感教育能力的创新型教师"},
+  {"title":"高校教师/研究员","category":"教育与培训","jobs":2000000,"pay":160000,"education":"博士","ai_productivity":7,"ai_benefit_rationale":"AI加速文献综述、数据分析、论文写作，研究生产力显著提升，但原创性思考不可替代。","valuable_profile":"跨学科研究能力强、善用AI工具加速科研产出、具备国际化视野的学者"},
+  {"title":"培训讲师/企业教练","category":"教育与培训","jobs":3000000,"pay":150000,"education":"本科","ai_productivity":7,"ai_benefit_rationale":"AI可生成培训材料、模拟案例、评估方案，讲师可更专注于现场引导和互动体验。","valuable_profile":"具备AI+领域双重专长、能设计AI增强型培训课程的实战型讲师"},
+  {"title":"在线教育运营","category":"教育与培训","jobs":1500000,"pay":130000,"education":"本科","ai_productivity":8,"ai_benefit_rationale":"AI可自动生成课程内容、智能推荐、个性化学习路径，运营效率大幅提升。","valuable_profile":"懂教育产品设计、能用AI驱动个性化学习体验的教育科技人才"},
+
+  {"title":"临床医生","category":"医疗健康","jobs":4500000,"pay":180000,"education":"本科","ai_productivity":5,"ai_benefit_rationale":"AI辅助影像诊断、病历记录、用药推荐，但问诊和治疗决策仍需要医生的临床经验和人文关怀。","valuable_profile":"擅长利用AI辅助诊断工具、保持临床直觉和患者沟通力的医生"},
+  {"title":"护士/护理","category":"医疗健康","jobs":5500000,"pay":95000,"education":"大专","ai_productivity":4,"ai_benefit_rationale":"AI可辅助健康监测和文档记录，但护理核心是身体接触和情感照护，AI影响有限。","valuable_profile":"熟练使用智能护理设备、具备慢病管理和患者教育能力的专业护理人才"},
+  {"title":"药剂师","category":"医疗健康","jobs":900000,"pay":130000,"education":"本科","ai_productivity":6,"ai_benefit_rationale":"AI可辅助药物相互作用检查、处方审核、库存管理，但患者用药指导仍需人工。","valuable_profile":"精通药物信息学、能利用AI系统优化用药安全和药学服务的药师"},
+  {"title":"医学研究/生物技术","category":"医疗健康","jobs":800000,"pay":200000,"education":"硕士","ai_productivity":8,"ai_benefit_rationale":"AI在药物发现、基因组分析、蛋白质结构预测等领域带来革命性加速。","valuable_profile":"具备AI+生物交叉背景、能利用AlphaFold等AI工具加速研发的科研人才"},
+  {"title":"心理咨询师","category":"医疗健康","jobs":600000,"pay":120000,"education":"硕士","ai_productivity":5,"ai_benefit_rationale":"AI可辅助量表评估和初步筛查，但心理治疗的核心在于人际关系和情感共鸣。","valuable_profile":"受过专业训练、善用AI工具辅助评估和跟踪、具备深度共情能力的咨询师"},
+  {"title":"健康管理/康复","category":"医疗健康","jobs":2000000,"pay":90000,"education":"大专","ai_productivity":5,"ai_benefit_rationale":"AI可生成个性化健康方案和康复计划，但执行指导和动作矫正需要现场人工。","valuable_profile":"掌握智能健康设备、能用AI制定个性化康复方案的健康管理师"},
+
+  {"title":"建筑工程师","category":"工程与制造","jobs":5000000,"pay":160000,"education":"本科","ai_productivity":6,"ai_benefit_rationale":"AI辅助BIM建模、结构计算、施工方案优化，但现场管理和复杂决策仍需人工。","valuable_profile":"精通BIM+AI设计工具、具备智能建造管理经验的新型建筑工程师"},
+  {"title":"机械工程师","category":"工程与制造","jobs":4000000,"pay":140000,"education":"本科","ai_productivity":6,"ai_benefit_rationale":"AI加速CAD设计迭代、仿真分析、优化方案生成，但创新设计仍依赖经验和直觉。","valuable_profile":"掌握AI辅助设计（生成式设计）、具备数字孪生应用能力的机械工程师"},
+  {"title":"电气/电子工程师","category":"工程与制造","jobs":3000000,"pay":150000,"education":"本科","ai_productivity":6,"ai_benefit_rationale":"AI辅助电路设计、PCB布局优化、故障诊断，但硬件测试和集成仍需现场操作。","valuable_profile":"具备AI+嵌入式系统交叉能力、能做智能硬件开发的工程师"},
+  {"title":"质量管理/检测","category":"工程与制造","jobs":3500000,"pay":110000,"education":"大专","ai_productivity":6,"ai_benefit_rationale":"AI视觉检测可大幅提升产品检验速度和准确率，但质量体系管理仍需人工把控。","valuable_profile":"熟悉AI视觉检测系统、能设计智能质检方案的质量管理专家"},
+  {"title":"工厂操作员/技工","category":"工程与制造","jobs":30000000,"pay":70000,"education":"高中/中专","ai_productivity":3,"ai_benefit_rationale":"AI主要通过自动化控制系统减轻劳动强度，但多数操作仍需体力和手工技能。","valuable_profile":"能操作和维护智能设备、具备基础编程能力的新型技术工人"},
+  {"title":"焊接/装配工","category":"工程与制造","jobs":8000000,"pay":75000,"education":"高中/中专","ai_productivity":2,"ai_benefit_rationale":"AI对手工焊接和装配的直接帮助有限，主要体现在机器人辅助和AR指导。","valuable_profile":"能与协作机器人配合作业、掌握自动化焊接设备的高级技工"},
+
+  {"title":"电商运营","category":"零售与电商","jobs":8000000,"pay":110000,"education":"大专","ai_productivity":8,"ai_benefit_rationale":"AI可自动生成商品描述、智能定价、精准投放、客服自动化，运营效率全面提升。","valuable_profile":"精通AI电商工具链、数据驱动选品和运营策略、能做全渠道增长的运营人才"},
+  {"title":"客服/售后","category":"零售与电商","jobs":6000000,"pay":65000,"education":"高中/中专","ai_productivity":7,"ai_benefit_rationale":"AI客服可处理80%标准问题，人工客服专注复杂和高价值客户服务。","valuable_profile":"善于处理升级投诉、具备销售转化能力、能训练和优化AI客服的服务专家"},
+  {"title":"采购/供应链","category":"零售与电商","jobs":3000000,"pay":130000,"education":"本科","ai_productivity":7,"ai_benefit_rationale":"AI可优化库存预测、供应商评估、物流路径规划，供应链决策效率显著提升。","valuable_profile":"懂供应链数字化转型、能用AI做需求预测和供应商智能管理的专业人才"},
+  {"title":"仓储物流","category":"零售与电商","jobs":12000000,"pay":65000,"education":"高中/中专","ai_productivity":4,"ai_benefit_rationale":"AI在路径规划和仓库机器人方面有帮助，但搬运和分拣仍需大量人工。","valuable_profile":"能操作智能仓储系统和AGV设备、具备物流数据分析能力的物流专员"},
+  {"title":"门店零售/销售","category":"零售与电商","jobs":20000000,"pay":60000,"education":"高中/中专","ai_productivity":4,"ai_benefit_rationale":"AI可辅助客户画像和推荐，但面对面销售的人际互动和服务体验仍是核心。","valuable_profile":"善用AI工具做客户管理和精准推荐、具备社交销售能力的新零售人才"},
+
+  {"title":"外卖/快递配送","category":"服务业","jobs":15000000,"pay":65000,"education":"无学历要求","ai_productivity":3,"ai_benefit_rationale":"AI优化派单和路线规划，但送餐送件仍是纯体力工作，AI提升有限。","valuable_profile":"熟悉多平台操作、能高效利用智能调度系统的高效骑手"},
+  {"title":"家政/保洁","category":"服务业","jobs":8000000,"pay":55000,"education":"无学历要求","ai_productivity":2,"ai_benefit_rationale":"AI对现场清洁和家务劳动的直接帮助极其有限。","valuable_profile":"专业技能过硬、掌握智能家居设备使用的高端家政服务人才"},
+  {"title":"餐饮厨师","category":"服务业","jobs":10000000,"pay":60000,"education":"高中/中专","ai_productivity":2,"ai_benefit_rationale":"AI在菜品创新和后厨管理方面有辅助，但烹饪本身是纯手工技能。","valuable_profile":"创意菜品开发能力强、懂餐饮数字化运营的新型主厨"},
+  {"title":"酒店/旅游服务","category":"服务业","jobs":5000000,"pay":60000,"education":"大专","ai_productivity":5,"ai_benefit_rationale":"AI可自动化预订、智能推荐、多语言沟通，但高端接待和个性化服务仍需人工。","valuable_profile":"多语言能力、善用AI工具提供个性化旅行方案的高端服务人才"},
+  {"title":"安保人员","category":"服务业","jobs":6000000,"pay":55000,"education":"高中/中专","ai_productivity":3,"ai_benefit_rationale":"AI监控和人脸识别减轻巡逻压力，但现场处置和应急响应不可替代。","valuable_profile":"掌握智能安防系统操作、具备应急处理能力的专业安保人员"},
+  {"title":"美容美发","category":"服务业","jobs":4000000,"pay":65000,"education":"高中/中专","ai_productivity":3,"ai_benefit_rationale":"AI可辅助发型设计预览和皮肤分析，但服务本身是纯手工和人际互动。","valuable_profile":"审美能力强、善用AI形象设计工具增强客户体验的造型师"},
+
+  {"title":"农业技术员","category":"农林牧渔","jobs":3000000,"pay":70000,"education":"大专","ai_productivity":5,"ai_benefit_rationale":"AI可辅助精准农业（病虫害识别、灌溉优化、产量预测），但田间作业仍需人工。","valuable_profile":"掌握农业物联网和AI农技应用、能指导智慧农业落地的技术员"},
+  {"title":"农民/养殖户","category":"农林牧渔","jobs":25000000,"pay":40000,"education":"无学历要求","ai_productivity":3,"ai_benefit_rationale":"AI在大规模农场的精准管理上有价值，但小农模式受益有限。","valuable_profile":"愿意接受新技术、能使用智能农机和数字化管理工具的新型农民"},
+
+  {"title":"公务员/行政管理","category":"公共服务","jobs":8000000,"pay":120000,"education":"本科","ai_productivity":6,"ai_benefit_rationale":"AI可辅助公文撰写、数据统计、政策分析，但决策和协调仍需人工判断。","valuable_profile":"善用AI工具提升行政效率、具备数据分析能力和政策洞察力的公务人才"},
+  {"title":"社会工作者","category":"公共服务","jobs":1500000,"pay":75000,"education":"本科","ai_productivity":4,"ai_benefit_rationale":"AI可辅助案例管理和资源匹配，但社工的核心是人际关怀和社区连接。","valuable_profile":"善用信息管理系统、具备深度共情和社区动员能力的专业社工"},
+
+  {"title":"科学研究（自然科学）","category":"科研","jobs":1000000,"pay":180000,"education":"博士","ai_productivity":8,"ai_benefit_rationale":"AI加速实验设计、数据分析、文献综述、模拟仿真，科研产出效率翻倍。","valuable_profile":"具备AI+本学科交叉能力、能用AI工具驱动科学发现的研究者"},
+  {"title":"环境/能源工程师","category":"科研","jobs":800000,"pay":150000,"education":"本科","ai_productivity":6,"ai_benefit_rationale":"AI辅助环境监测数据分析、能源系统优化，但现场实施和工程管理仍需人工。","valuable_profile":"精通AI数据分析、能做智慧能源和环境监测系统设计的工程师"},
+
+  {"title":"司机/驾驶员","category":"交通运输","jobs":18000000,"pay":65000,"education":"高中/中专","ai_productivity":3,"ai_benefit_rationale":"AI导航和辅助驾驶提升效率，自动驾驶技术长期看将重塑行业，但目前仍以人工驾驶为主。","valuable_profile":"熟悉智能驾驶辅助系统、具备多类型车辆驾驶能力的专业司机"},
+  {"title":"交通规划/调度","category":"交通运输","jobs":500000,"pay":140000,"education":"本科","ai_productivity":7,"ai_benefit_rationale":"AI可优化交通信号、路线规划、运力调度，规划效率显著提升。","valuable_profile":"精通交通大数据分析和AI调度算法、能做智慧交通方案的规划师"},
+
+  {"title":"建筑工人","category":"建筑","jobs":25000000,"pay":70000,"education":"无学历要求","ai_productivity":2,"ai_benefit_rationale":"AI对现场施工的直接帮助极其有限，主要通过BIM和AR辅助放样定位。","valuable_profile":"能操作新型智能建筑设备、具备安全意识和技能证书的专业工人"},
+  {"title":"室内设计师","category":"建筑","jobs":2000000,"pay":120000,"education":"大专","ai_productivity":8,"ai_benefit_rationale":"AI可快速生成多种设计方案和效果图，设计效率提升3-5倍，客户沟通更高效。","valuable_profile":"审美与空间感优秀、精通AI渲染和设计工具、懂工程落地的设计师"},
+
+  {"title":"游戏开发/策划","category":"文娱","jobs":800000,"pay":200000,"education":"本科","ai_productivity":8,"ai_benefit_rationale":"AI可生成游戏素材、关卡设计、NPC对话、自动化测试，开发周期大幅缩短。","valuable_profile":"创意和技术兼备、能用AI工具加速游戏原型开发的全能型游戏开发者"},
+  {"title":"主播/KOL","category":"文娱","jobs":3000000,"pay":100000,"education":"无学历要求","ai_productivity":6,"ai_benefit_rationale":"AI可辅助直播脚本、剪辑高光片段、分析观众数据，但个人魅力和互动是核心。","valuable_profile":"有强个人IP、善用AI工具做内容分析和粉丝运营的新一代创作者"},
+  {"title":"音乐/影视制作","category":"文娱","jobs":600000,"pay":130000,"education":"本科","ai_productivity":7,"ai_benefit_rationale":"AI可辅助音乐创作、视频特效、剧本写作，但艺术创意和审美判断仍是人的核心。","valuable_profile":"拥有独特艺术视角、熟练运用AI创作工具扩展创意边界的制作人"}
+]

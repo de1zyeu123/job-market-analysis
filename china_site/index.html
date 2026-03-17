@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>中国职业 × AI生产力提升 可视化分析</title>
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg: #0a0a0f;
+  --bg2: #12121a;
+  --bg3: #1a1a28;
+  --fg: #e0e0e8;
+  --fg2: #888894;
+  --accent: #6c8cff;
+  --accent2: #4ecdc4;
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', system-ui, sans-serif;
+}
+
+#wrapper {
+  max-width: 1440px;
+  width: 100%;
+  margin: 0 auto;
+  padding-bottom: 60px;
+}
+
+#header {
+  padding: 24px 28px 16px;
+  flex-shrink: 0;
+}
+
+.intro { margin-bottom: 18px; }
+.intro h1 {
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.intro h1 .subtitle {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--fg2);
+  background: rgba(108, 140, 255, 0.12);
+  padding: 3px 10px;
+  border-radius: 4px;
+}
+.intro p {
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--fg2);
+  margin-bottom: 8px;
+}
+.intro a { color: var(--accent); text-decoration: none; }
+.intro a:hover { text-decoration: underline; }
+.intro strong, .intro b { color: var(--fg); font-weight: 600; }
+
+.controls-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.stat-section {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.stat-section h3 {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--fg2);
+}
+
+.color-toggle { display: flex; gap: 4px; }
+.color-toggle button {
+  padding: 6px 14px;
+  font-size: 12px;
+  font-weight: 500;
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--fg2);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.color-toggle button.active {
+  background: rgba(108, 140, 255, 0.15);
+  color: var(--fg);
+  border-color: rgba(108, 140, 255, 0.4);
+}
+.color-toggle button:hover:not(.active) {
+  background: rgba(255,255,255,0.04);
+}
+
+.gradient-legend {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: var(--fg2);
+}
+.gradient-legend canvas { border-radius: 2px; }
+
+.stats-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px 28px;
+  align-items: flex-start;
+  margin-bottom: 12px;
+}
+
+.stat-big {
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+.stat-label {
+  font-size: 11px;
+  color: var(--fg2);
+}
+
+.tier-bar { display: flex; flex-direction: column; gap: 3px; }
+.tier-row { display: flex; align-items: center; gap: 6px; font-size: 12px; }
+.tier-color { width: 10px; height: 10px; border-radius: 2px; flex-shrink: 0; }
+.tier-name { flex: 1; color: var(--fg2); white-space: nowrap; }
+.tier-jobs { text-align: right; white-space: nowrap; }
+.tier-pct { text-align: right; width: 30px; color: var(--fg2); font-size: 11px; }
+
+.histogram { display: flex; align-items: flex-end; gap: 2px; height: 54px; }
+.histogram .bar { flex: 1; border-radius: 1px 1px 0 0; min-height: 1px; }
+.hist-labels { display: flex; justify-content: space-between; font-size: 10px; color: var(--fg2); margin-top: 2px; }
+
+.hbar-chart { display: flex; flex-direction: column; gap: 3px; }
+.hbar-row { display: flex; align-items: center; gap: 6px; font-size: 12px; }
+.hbar-label { width: 80px; flex-shrink: 0; color: var(--fg2); font-size: 11px; text-align: right; }
+.hbar-track { flex: 1; height: 12px; background: rgba(255,255,255,0.04); border-radius: 2px; overflow: hidden; min-width: 36px; }
+.hbar-fill { height: 100%; border-radius: 2px; }
+.hbar-val { width: 36px; flex-shrink: 0; font-size: 11px; color: var(--fg); text-align: right; }
+
+canvas#canvas { display: block; cursor: default; }
+
+#tooltip {
+  position: fixed;
+  pointer-events: none;
+  background: var(--bg2);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 10px;
+  padding: 14px 18px;
+  font-size: 13px;
+  line-height: 1.6;
+  max-width: 380px;
+  opacity: 0;
+  transition: opacity 0.12s;
+  z-index: 20;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.6);
+}
+#tooltip.visible { opacity: 1; }
+#tooltip .tt-title { font-weight: 600; font-size: 15px; margin-bottom: 4px; color: #fff; }
+#tooltip .tt-category { font-size: 11px; color: var(--accent); margin-bottom: 8px; }
+#tooltip .tt-highlight { font-size: 12px; margin-bottom: 8px; }
+#tooltip .tt-stats { display: grid; grid-template-columns: auto auto; gap: 2px 14px; font-size: 12px; }
+#tooltip .tt-stats .label { color: var(--fg2); }
+#tooltip .tt-stats .value { color: var(--fg); text-align: right; }
+#tooltip .tt-rationale { font-size: 11px; color: var(--fg2); margin-top: 8px; line-height: 1.5; border-top: 1px solid rgba(255,255,255,0.06); padding-top: 8px; }
+#tooltip .tt-profile { font-size: 11px; color: var(--accent2); margin-top: 6px; line-height: 1.5; }
+#tooltip .tt-profile b { color: var(--accent2); font-weight: 600; }
+
+/* Detail panel */
+#detailPanel {
+  display: none;
+  position: fixed;
+  right: 0; top: 0;
+  width: 400px;
+  height: 100vh;
+  background: var(--bg2);
+  border-left: 1px solid rgba(255,255,255,0.08);
+  z-index: 30;
+  overflow-y: auto;
+  padding: 28px 24px;
+  box-shadow: -8px 0 32px rgba(0,0,0,0.5);
+}
+#detailPanel.open { display: block; }
+#detailPanel .close-btn {
+  position: absolute;
+  right: 16px; top: 16px;
+  background: none; border: none;
+  color: var(--fg2); font-size: 20px;
+  cursor: pointer;
+}
+#detailPanel .close-btn:hover { color: var(--fg); }
+#detailPanel .dp-title { font-size: 22px; font-weight: 700; margin-bottom: 6px; }
+#detailPanel .dp-category { font-size: 13px; color: var(--accent); margin-bottom: 16px; }
+#detailPanel .dp-score {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+  padding: 14px 16px;
+  background: rgba(108,140,255,0.08);
+  border-radius: 8px;
+}
+#detailPanel .dp-score-num { font-size: 36px; font-weight: 700; }
+#detailPanel .dp-score-label { font-size: 12px; color: var(--fg2); }
+#detailPanel .dp-score-bar {
+  flex: 1; height: 6px;
+  background: rgba(255,255,255,0.06);
+  border-radius: 3px; overflow: hidden;
+}
+#detailPanel .dp-score-fill { height: 100%; border-radius: 3px; }
+#detailPanel .dp-section { margin-bottom: 16px; }
+#detailPanel .dp-section h4 {
+  font-size: 11px; font-weight: 600;
+  text-transform: uppercase; letter-spacing: 0.08em;
+  color: var(--fg2); margin-bottom: 6px;
+}
+#detailPanel .dp-section p { font-size: 13px; line-height: 1.7; color: var(--fg); }
+#detailPanel .dp-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 10px; margin-bottom: 16px;
+}
+#detailPanel .dp-metric {
+  background: rgba(255,255,255,0.03);
+  border-radius: 6px; padding: 10px 12px;
+}
+#detailPanel .dp-metric .dp-m-label { font-size: 10px; color: var(--fg2); text-transform: uppercase; letter-spacing: 0.05em; }
+#detailPanel .dp-metric .dp-m-val { font-size: 18px; font-weight: 600; margin-top: 2px; }
+</style>
+</head>
+<body>
+
+<div id="wrapper">
+<div id="header">
+  <div class="intro">
+    <h1>中国职业 × AI 生产力提升 <span class="subtitle">哪些职业最受益于AI？</span></h1>
+    <p>本工具可视化呈现了中国市场 <b>50+ 主要职业</b>，覆盖约 <b>3.5亿</b> 从业者。每个矩形的 <b>面积</b> 与该职业就业人数成正比。<b>颜色</b> 表示所选指标 — 可在 AI 生产力提升评分、年薪中位数和学历要求之间切换。点击任意色块可查看详细分析。</p>
+    <p><b>核心视角 — 生产力提升：</b>不同于关注"被替代风险"，本分析聚焦于<b>哪些职业通过使用 AI 工具获得最大的效率提升</b>。评分 9-10 意味着 AI 能让个人产出翻 3-5 倍（如程序员、内容运营）；评分 1-3 则表示该工作的核心任务是体力或现场操作，AI 影响有限（如建筑工人、厨师）。每个职业还标注了<b>最有价值的人才画像</b> — 什么样的人在 AI 时代最值钱。</p>
+  </div>
+
+  <div class="controls-row">
+    <div class="stat-section">
+      <h3>图层</h3>
+      <div class="color-toggle" id="colorToggle">
+        <button data-mode="ai_productivity" class="active">AI 生产力提升</button>
+        <button data-mode="pay">年薪中位数</button>
+        <button data-mode="education">学历要求</button>
+      </div>
+    </div>
+    <div class="gradient-legend">
+      <span id="legendLow">低</span>
+      <canvas id="gradientLegend" width="80" height="8"></canvas>
+      <span id="legendHigh">高</span>
+    </div>
+  </div>
+
+  <div class="stats-row">
+    <div class="stat-section">
+      <h3>总就业人数</h3>
+      <div class="stat-big" id="statTotalJobs">&mdash;</div>
+    </div>
+    <div class="stat-section" id="block2"></div>
+    <div class="stat-section" id="block3"></div>
+    <div class="stat-section" id="block4"></div>
+    <div class="stat-section" id="block5"></div>
+    <div class="stat-section" id="block6"></div>
+    <div class="stat-section" id="block7"></div>
+  </div>
+</div>
+
+<canvas id="canvas"></canvas>
+</div>
+
+<div id="tooltip">
+  <div class="tt-title"></div>
+  <div class="tt-category"></div>
+  <div class="tt-highlight"></div>
+  <div class="tt-stats"></div>
+  <div class="tt-rationale"></div>
+  <div class="tt-profile"></div>
+</div>
+
+<div id="detailPanel">
+  <button class="close-btn" onclick="closeDetail()">&times;</button>
+  <div id="dpContent"></div>
+</div>
+
+<script>
+
+// ── Color scales ────────────────────────────────────────────────────────
+
+let colorMode = "ai_productivity";
+
+function boostContrast(t) {
+  const c = (t - 0.5) * 2;
+  const b = Math.sign(c) * Math.pow(Math.abs(c), 0.55);
+  return b / 2 + 0.5;
+}
+
+// Cool blue-to-warm orange scale (benefit = warm)
+function benefitCSS(t, alpha) {
+  t = boostContrast(Math.max(0, Math.min(1, t)));
+  let r, g, b;
+  if (t < 0.5) {
+    const s = t / 0.5;
+    r = Math.round(40 + s * 60);
+    g = Math.round(80 + s * 80);
+    b = Math.round(180 - s * 40);
+  } else {
+    const s = (t - 0.5) / 0.5;
+    r = Math.round(100 + s * 155);
+    g = Math.round(160 - s * 80);
+    b = Math.round(140 - s * 110);
+  }
+  return `rgba(${r},${g},${b},${alpha})`;
+}
+
+function payCSS(t, alpha) {
+  t = boostContrast(Math.max(0, Math.min(1, t)));
+  let r, g, b;
+  if (t < 0.5) {
+    const s = t / 0.5;
+    r = Math.round(50 + s * 30);
+    g = Math.round(140 + s * 40);
+    b = Math.round(100 - s * 20);
+  } else {
+    const s = (t - 0.5) / 0.5;
+    r = Math.round(80 + s * 175);
+    g = Math.round(180 - s * 60);
+    b = Math.round(80 - s * 50);
+  }
+  return `rgba(${r},${g},${b},${alpha})`;
+}
+
+const EDU_LEVELS = ["无学历要求", "高中/中专", "大专", "本科", "硕士", "博士"];
+
+function aiColor(v, a) {
+  if (v == null) return `rgba(128,128,128,${a})`;
+  return benefitCSS(v / 10, a);
+}
+function payColor(v, a) {
+  if (v == null) return `rgba(128,128,128,${a})`;
+  const t = (Math.log(Math.max(35000, Math.min(400000, v))) - Math.log(35000)) / (Math.log(400000) - Math.log(35000));
+  return payCSS(t, a);
+}
+function eduColor(idx, a) {
+  if (idx < 0) return `rgba(128,128,128,${a})`;
+  return benefitCSS(idx / (EDU_LEVELS.length - 1), a);
+}
+
+function tileColorCSS(d, alpha) {
+  if (colorMode === "ai_productivity") return aiColor(d.ai_productivity, alpha);
+  if (colorMode === "pay") return payColor(d.pay, alpha);
+  if (colorMode === "education") return eduColor(EDU_LEVELS.indexOf(d.education), alpha);
+  return `rgba(128,128,128,${alpha})`;
+}
+
+function tileSubInfo(r) {
+  if (colorMode === "ai_productivity") {
+    return (r.ai_productivity != null ? r.ai_productivity + "/10" : "") +
+           (r.jobs ? " · " + formatNumber(r.jobs) + "人" : "");
+  }
+  if (colorMode === "pay") {
+    return (r.pay != null ? formatPay(r.pay) : "") +
+           (r.jobs ? " · " + formatNumber(r.jobs) + "人" : "");
+  }
+  if (colorMode === "education") {
+    return (r.education || "") + (r.jobs ? " · " + formatNumber(r.jobs) + "人" : "");
+  }
+  return "";
+}
+
+// ── Squarified treemap layout ──────────────────────────────────────────
+
+function squarify(items, x, y, w, h) {
+  if (items.length === 0) return [];
+  if (items.length === 1) return [{ ...items[0], rx: x, ry: y, rw: w, rh: h }];
+  const total = items.reduce((s, d) => s + d.value, 0);
+  if (total === 0) return [];
+  const results = [];
+  let remaining = [...items], cx = x, cy = y, cw = w, ch = h;
+  while (remaining.length > 0) {
+    const remTotal = remaining.reduce((s, d) => s + d.value, 0);
+    const vertical = cw >= ch;
+    const side = vertical ? ch : cw;
+    let row = [remaining[0]], rowSum = remaining[0].value;
+    for (let i = 1; i < remaining.length; i++) {
+      const candidate = [...row, remaining[i]];
+      const candidateSum = rowSum + remaining[i].value;
+      if (worstAspect(candidate, candidateSum, side, remTotal, vertical ? cw : ch) <
+          worstAspect(row, rowSum, side, remTotal, vertical ? cw : ch)) {
+        row = candidate; rowSum = candidateSum;
+      } else break;
+    }
+    const rowFraction = rowSum / remTotal;
+    const rowThickness = vertical ? cw * rowFraction : ch * rowFraction;
+    let offset = 0;
+    for (const item of row) {
+      const itemFraction = item.value / rowSum;
+      const itemLength = side * itemFraction;
+      if (vertical) results.push({ ...item, rx: cx, ry: cy + offset, rw: rowThickness, rh: itemLength });
+      else results.push({ ...item, rx: cx + offset, ry: cy, rw: itemLength, rh: rowThickness });
+      offset += itemLength;
+    }
+    if (vertical) { cx += rowThickness; cw -= rowThickness; }
+    else { cy += rowThickness; ch -= rowThickness; }
+    remaining = remaining.slice(row.length);
+  }
+  return results;
+}
+
+function worstAspect(row, rowSum, side, totalArea, availableExtent) {
+  const rowExtent = availableExtent * (rowSum / totalArea);
+  if (rowExtent === 0) return Infinity;
+  let worst = 0;
+  for (const item of row) {
+    const itemLen = side * (item.value / rowSum);
+    if (itemLen === 0) continue;
+    const aspect = Math.max(rowExtent / itemLen, itemLen / rowExtent);
+    if (aspect > worst) worst = aspect;
+  }
+  return worst;
+}
+
+// ── Rendering ──────────────────────────────────────────────────────────
+
+let data = [];
+let rects = [];
+let hovered = null;
+const canvas = document.getElementById("canvas");
+const ctx = canvas.getContext("2d");
+let dpr = window.devicePixelRatio || 1;
+const MARGIN = 12, GAP = 1.5;
+
+function layout() {
+  const wrapper = document.getElementById("wrapper");
+  const w = wrapper.clientWidth;
+  const h = Math.round(w * 3 / 4);
+  canvas.width = w * dpr; canvas.height = h * dpr;
+  canvas.style.width = w + "px"; canvas.style.height = h + "px";
+  const tx = MARGIN, ty = MARGIN, tw = w - MARGIN * 2, th = h - MARGIN * 2;
+  const byCategory = {};
+  for (const d of data) { if (!byCategory[d.category]) byCategory[d.category] = []; byCategory[d.category].push(d); }
+  const categories = Object.keys(byCategory).map(cat => ({
+    cat, items: byCategory[cat].sort((a, b) => (b.jobs || 0) - (a.jobs || 0)),
+    value: byCategory[cat].reduce((s, d) => s + (d.jobs || 1), 0),
+  })).sort((a, b) => b.value - a.value);
+  const catRects = squarify(categories, tx, ty, tw, th);
+  rects = [];
+  for (const cr of catRects) {
+    const items = cr.items.map(d => ({ ...d, value: d.jobs || 1 }));
+    const innerRects = squarify(items, cr.rx + GAP, cr.ry + GAP, cr.rw - GAP * 2, cr.rh - GAP * 2);
+    for (const ir of innerRects) rects.push(ir);
+  }
+}
+
+function draw() {
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.fillStyle = "#0a0a0f";
+  ctx.fillRect(0, 0, canvas.width / dpr, canvas.height / dpr);
+  for (const r of rects) {
+    const isHovered = r === hovered;
+    const g = GAP / 2, rx = r.rx + g, ry = r.ry + g, rw = r.rw - g * 2, rh = r.rh - g * 2;
+    if (rw <= 0 || rh <= 0) continue;
+    ctx.fillStyle = tileColorCSS(r, isHovered ? 0.85 : 0.55);
+    ctx.fillRect(rx, ry, rw, rh);
+    if (isHovered) {
+      ctx.strokeStyle = "#fff";
+      ctx.lineWidth = 2;
+      ctx.strokeRect(rx, ry, rw, rh);
+    }
+    if (rw > 50 && rh > 18) {
+      ctx.save();
+      ctx.beginPath(); ctx.rect(rx + 4, ry + 2, rw - 8, rh - 4); ctx.clip();
+      const fontSize = Math.min(14, Math.max(9, Math.min(rw / 8, rh / 3)));
+      ctx.font = `600 ${fontSize}px "PingFang SC", "Microsoft YaHei", -apple-system, system-ui, sans-serif`;
+      ctx.fillStyle = isHovered ? "#fff" : "rgba(255,255,255,0.88)";
+      ctx.textBaseline = "top";
+      ctx.fillText(r.title, rx + 5, ry + 4);
+      if (rh > 34 && rw > 60) {
+        ctx.font = `400 ${Math.max(8, fontSize - 2)}px "PingFang SC", "Microsoft YaHei", -apple-system, system-ui, sans-serif`;
+        ctx.fillStyle = "rgba(255,255,255,0.5)";
+        ctx.fillText(tileSubInfo(r), rx + 5, ry + 4 + fontSize + 3);
+      }
+      ctx.restore();
+    }
+  }
+}
+
+function hitTest(mx, my) {
+  const rect = canvas.getBoundingClientRect();
+  const cx = mx - rect.left, cy = my - rect.top;
+  for (let i = rects.length - 1; i >= 0; i--) {
+    const r = rects[i];
+    if (cx >= r.rx && cx < r.rx + r.rw && cy >= r.ry && cy < r.ry + r.rh) return r;
+  }
+  return null;
+}
+
+function formatNumber(n) {
+  if (n == null) return "\u2014";
+  if (n >= 1e8) return (n / 1e8).toFixed(1) + "亿";
+  if (n >= 1e4) return Math.round(n / 1e4) + "万";
+  return n.toLocaleString();
+}
+function formatPay(n) {
+  if (n == null) return "\u2014";
+  if (n >= 10000) return (n / 10000).toFixed(1) + "万";
+  return n.toLocaleString() + "元";
+}
+
+function tooltipHighlight(d) {
+  if (colorMode === "ai_productivity") {
+    const v = d.ai_productivity;
+    if (v == null) return "";
+    const color = aiColor(v, 1);
+    return `<span style="color:${color};font-weight:600;">AI 生产力提升：${v}/10</span>` +
+      `<div style="margin-top:3px;height:4px;background:rgba(255,255,255,0.08);border-radius:2px;">` +
+      `<div style="height:100%;width:${v * 10}%;background:${color};border-radius:2px;"></div></div>`;
+  } else if (colorMode === "pay") {
+    const v = d.pay;
+    if (v == null) return "";
+    const color = payColor(v, 1);
+    return `<span style="color:${color};font-weight:600;">年薪中位数：${formatPay(v)}</span>`;
+  } else if (colorMode === "education") {
+    const edu = d.education || "";
+    const idx = EDU_LEVELS.indexOf(edu);
+    const color = idx >= 0 ? eduColor(idx, 1) : "var(--fg)";
+    return `<span style="color:${color};font-weight:600;">学历要求：${edu || '\u2014'}</span>`;
+  }
+  return "";
+}
+
+function showTooltip(d, mx, my) {
+  const tt = document.getElementById("tooltip");
+  tt.querySelector(".tt-title").textContent = d.title;
+  tt.querySelector(".tt-category").textContent = d.category;
+  tt.querySelector(".tt-highlight").innerHTML = tooltipHighlight(d);
+  tt.querySelector(".tt-stats").innerHTML = `
+    <span class="label">年薪中位数</span><span class="value">${formatPay(d.pay)}</span>
+    <span class="label">从业人数</span><span class="value">${formatNumber(d.jobs)}</span>
+    <span class="label">学历要求</span><span class="value">${d.education || '\u2014'}</span>
+    <span class="label">AI生产力评分</span><span class="value">${d.ai_productivity != null ? d.ai_productivity + '/10' : '\u2014'}</span>`;
+  tt.querySelector(".tt-rationale").textContent = d.ai_benefit_rationale || "";
+  tt.querySelector(".tt-profile").innerHTML = d.valuable_profile ? `<b>最有价值人才：</b>${d.valuable_profile}` : "";
+  let tx = mx + 16, ty = my - 16;
+  if (tx + 380 > window.innerWidth) tx = mx - 396;
+  if (ty < 10) ty = my + 16;
+  if (ty + 260 > window.innerHeight) ty = my - 260;
+  tt.style.left = tx + "px"; tt.style.top = ty + "px";
+  tt.classList.add("visible");
+}
+function hideTooltip() { document.getElementById("tooltip").classList.remove("visible"); }
+
+// ── Detail Panel ────────────────────────────────────────────────────
+function showDetail(d) {
+  const panel = document.getElementById("detailPanel");
+  const color = aiColor(d.ai_productivity, 1);
+  document.getElementById("dpContent").innerHTML = `
+    <div class="dp-title">${d.title}</div>
+    <div class="dp-category">${d.category}</div>
+    <div class="dp-score">
+      <div>
+        <div class="dp-score-num" style="color:${color}">${d.ai_productivity}</div>
+        <div class="dp-score-label">/ 10</div>
+      </div>
+      <div style="flex:1">
+        <div style="font-size:12px;color:var(--fg2);margin-bottom:4px;">AI 生产力提升评分</div>
+        <div class="dp-score-bar"><div class="dp-score-fill" style="width:${d.ai_productivity * 10}%;background:${color}"></div></div>
+      </div>
+    </div>
+    <div class="dp-grid">
+      <div class="dp-metric">
+        <div class="dp-m-label">从业人数</div>
+        <div class="dp-m-val">${formatNumber(d.jobs)}</div>
+      </div>
+      <div class="dp-metric">
+        <div class="dp-m-label">年薪中位数</div>
+        <div class="dp-m-val">${formatPay(d.pay)}</div>
+      </div>
+      <div class="dp-metric">
+        <div class="dp-m-label">学历要求</div>
+        <div class="dp-m-val">${d.education || '\u2014'}</div>
+      </div>
+      <div class="dp-metric">
+        <div class="dp-m-label">行业分类</div>
+        <div class="dp-m-val" style="font-size:14px">${d.category}</div>
+      </div>
+    </div>
+    <div class="dp-section">
+      <h4>AI 如何提升该职业生产力</h4>
+      <p>${d.ai_benefit_rationale || '\u2014'}</p>
+    </div>
+    <div class="dp-section">
+      <h4>最有价值的人才画像</h4>
+      <p style="color:var(--accent2)">${d.valuable_profile || '\u2014'}</p>
+    </div>
+  `;
+  panel.classList.add("open");
+}
+function closeDetail() { document.getElementById("detailPanel").classList.remove("open"); }
+
+// ── Stats ───────────────────────────────────────────────────────────
+
+const PAY_BANDS = [
+  { label: "<6万", min: 0, max: 60000 },
+  { label: "6-10万", min: 60000, max: 100000 },
+  { label: "10-15万", min: 100000, max: 150000 },
+  { label: "15-25万", min: 150000, max: 250000 },
+  { label: "25万+", min: 250000, max: Infinity },
+];
+
+const EDU_GROUPS = [
+  { label: "无学历/高中", match: ["无学历要求", "高中/中专"] },
+  { label: "大专", match: ["大专"] },
+  { label: "本科", match: ["本科"] },
+  { label: "硕士", match: ["硕士"] },
+  { label: "博士", match: ["博士"] },
+];
+
+function weightedAvgByGroups(groups, filterFn, metricFn) {
+  return groups.map(g => {
+    let wS = 0, wC = 0;
+    for (const d of data) {
+      const v = metricFn(d);
+      if (v != null && d.jobs && filterFn(d, g)) { wS += v * d.jobs; wC += d.jobs; }
+    }
+    return { ...g, avg: wC > 0 ? wS / wC : 0, jobs: wC };
+  });
+}
+
+function renderTiers(tiers, totalJobs) {
+  return tiers.map(t => `<div class="tier-row">
+    <div class="tier-color" style="background:${t.color}"></div>
+    <span class="tier-name">${t.label}</span>
+    <span class="tier-jobs">${formatNumber(t.jobs)}</span>
+    <span class="tier-pct">${totalJobs > 0 ? (t.jobs / totalJobs * 100).toFixed(0) : 0}%</span>
+  </div>`).join("");
+}
+
+function renderHbars(items) {
+  return items.map(it => `<div class="hbar-row">
+    <span class="hbar-label">${it.label}</span>
+    <div class="hbar-track"><div class="hbar-fill" style="width:${it.pct}%;background:${it.color}"></div></div>
+    <span class="hbar-val">${it.val}</span>
+  </div>`).join("");
+}
+
+function updateStats() {
+  const totalJobs = data.reduce((s, d) => s + (d.jobs || 0), 0);
+  document.getElementById("statTotalJobs").textContent = (totalJobs / 1e8).toFixed(1) + "亿";
+
+  if (colorMode === "ai_productivity") updateAIStats(totalJobs);
+  else if (colorMode === "pay") updatePayStats(totalJobs);
+  else if (colorMode === "education") updateEduStats(totalJobs);
+}
+
+function updateAIStats(totalJobs) {
+  // Weighted avg
+  let wS = 0, wC = 0;
+  for (const d of data) { if (d.ai_productivity != null && d.jobs) { wS += d.ai_productivity * d.jobs; wC += d.jobs; } }
+  const avg = wC > 0 ? wS / wC : 0;
+  document.getElementById("block2").innerHTML = `<h3>平均AI提升分</h3>
+    <div class="stat-big"><span style="color:${aiColor(avg, 1)}">${avg.toFixed(1)}</span></div>
+    <div class="stat-label">就业加权, 0-10</div>`;
+
+  // Histogram
+  const histogram = new Array(11).fill(0);
+  for (const d of data) { if (d.ai_productivity != null && d.jobs) histogram[d.ai_productivity] += d.jobs; }
+  const maxH = Math.max(...histogram);
+  document.getElementById("block3").innerHTML = `<h3>人数分布</h3>
+    <div class="histogram">${histogram.map((c, i) => `<div class="bar" style="height:${Math.max(2, maxH > 0 ? c / maxH * 100 : 0)}%;background:${aiColor(i, 0.7)}"></div>`).join("")}</div>
+    <div class="hist-labels"><span>0</span><span>5</span><span>10</span></div>`;
+
+  // Tiers
+  const tierDefs = [
+    { label: "极低 (1-2)", lo: 1, hi: 2, mid: 1.5 },
+    { label: "低 (3-4)", lo: 3, hi: 4, mid: 3.5 },
+    { label: "中等 (5-6)", lo: 5, hi: 6, mid: 5.5 },
+    { label: "高 (7-8)", lo: 7, hi: 8, mid: 7.5 },
+    { label: "极高 (9-10)", lo: 9, hi: 10, mid: 9.5 },
+  ];
+  const tiers = tierDefs.map(t => {
+    let jobs = 0;
+    for (const d of data) { if (d.ai_productivity != null && d.jobs && d.ai_productivity >= t.lo && d.ai_productivity <= t.hi) jobs += d.jobs; }
+    return { ...t, jobs, color: aiColor(t.mid, 1) };
+  });
+  document.getElementById("block4").innerHTML = `<h3>提升分层</h3><div class="tier-bar">${renderTiers(tiers, totalJobs)}</div>`;
+
+  // Cross: AI by pay
+  const byPay = weightedAvgByGroups(PAY_BANDS, (d, g) => d.pay != null && d.pay >= g.min && d.pay < g.max, d => d.ai_productivity);
+  document.getElementById("block5").innerHTML = `<h3>按薪资看AI提升</h3><div class="hbar-chart">${renderHbars(byPay.map(g => ({
+    label: g.label, val: g.avg.toFixed(1), pct: g.avg / 10 * 100, color: aiColor(g.avg, 0.8)
+  })))}</div>`;
+
+  // Cross: AI by education
+  const byEdu = weightedAvgByGroups(EDU_GROUPS, (d, g) => g.match.includes(d.education), d => d.ai_productivity);
+  document.getElementById("block6").innerHTML = `<h3>按学历看AI提升</h3><div class="hbar-chart">${renderHbars(byEdu.map(g => ({
+    label: g.label, val: g.avg.toFixed(1), pct: g.avg / 10 * 100, color: aiColor(g.avg, 0.8)
+  })))}</div>`;
+
+  // High benefit jobs
+  let highJobs = 0;
+  for (const d of data) { if (d.ai_productivity != null && d.ai_productivity >= 8 && d.jobs) highJobs += d.jobs; }
+  document.getElementById("block7").innerHTML = `<h3>高受益人群 (8+)</h3>
+    <div class="stat-big" style="color:${aiColor(9, 1)}">${formatNumber(highJobs)}</div>
+    <div class="stat-label">AI生产力提升 ≥ 8分</div>`;
+}
+
+function updatePayStats(totalJobs) {
+  let wS = 0, wC = 0;
+  for (const d of data) { if (d.pay != null && d.jobs) { wS += d.pay * d.jobs; wC += d.jobs; } }
+  const avg = wC > 0 ? wS / wC : 0;
+  document.getElementById("block2").innerHTML = `<h3>平均薪资</h3>
+    <div class="stat-big"><span style="color:${payColor(avg, 1)}">${formatPay(avg)}</span></div>
+    <div class="stat-label">就业加权</div>`;
+
+  const buckets = [
+    { lo: 0, hi: 50000, mid: 40000 }, { lo: 50000, hi: 80000, mid: 65000 },
+    { lo: 80000, hi: 120000, mid: 100000 }, { lo: 120000, hi: 180000, mid: 150000 },
+    { lo: 180000, hi: 250000, mid: 215000 }, { lo: 250000, hi: Infinity, mid: 300000 },
+  ];
+  const histJobs = buckets.map(() => 0);
+  for (const d of data) { if (d.pay != null && d.jobs) { const i = buckets.findIndex(b => d.pay >= b.lo && d.pay < b.hi); if (i >= 0) histJobs[i] += d.jobs; } }
+  const maxH = Math.max(...histJobs);
+  document.getElementById("block3").innerHTML = `<h3>薪资分布</h3>
+    <div class="histogram">${histJobs.map((c, i) => `<div class="bar" style="height:${Math.max(2, maxH > 0 ? c / maxH * 100 : 0)}%;background:${payColor(buckets[i].mid, 0.7)}"></div>`).join("")}</div>
+    <div class="hist-labels"><span>5万</span><span>12万</span><span>25万+</span></div>`;
+
+  const tiers = PAY_BANDS.map(t => {
+    let jobs = 0;
+    for (const d of data) { if (d.pay != null && d.jobs && d.pay >= t.min && d.pay < t.max) jobs += d.jobs; }
+    return { ...t, jobs, color: payColor(t.max === Infinity ? 300000 : (t.min + t.max) / 2, 1) };
+  });
+  document.getElementById("block4").innerHTML = `<h3>薪资分层</h3><div class="tier-bar">${renderTiers(tiers, totalJobs)}</div>`;
+
+  const byEdu = weightedAvgByGroups(EDU_GROUPS, (d, g) => g.match.includes(d.education), d => d.pay);
+  document.getElementById("block5").innerHTML = `<h3>按学历看薪资</h3><div class="hbar-chart">${renderHbars(byEdu.map(g => ({
+    label: g.label, val: formatPay(g.avg),
+    pct: Math.max(0, Math.min(100, (Math.log(Math.max(35000, g.avg)) - Math.log(35000)) / (Math.log(400000) - Math.log(35000)) * 100)),
+    color: payColor(g.avg, 0.8)
+  })))}</div>`;
+
+  const aiTiers = [
+    { label: "AI低(1-3)", lo: 1, hi: 3 }, { label: "AI中(4-6)", lo: 4, hi: 6 },
+    { label: "AI高(7-8)", lo: 7, hi: 8 }, { label: "AI极高(9-10)", lo: 9, hi: 10 },
+  ];
+  const byAI = weightedAvgByGroups(aiTiers, (d, g) => d.ai_productivity != null && d.ai_productivity >= g.lo && d.ai_productivity <= g.hi, d => d.pay);
+  document.getElementById("block6").innerHTML = `<h3>按AI提升看薪资</h3><div class="hbar-chart">${renderHbars(byAI.map(g => ({
+    label: g.label, val: formatPay(g.avg),
+    pct: Math.max(0, Math.min(100, (Math.log(Math.max(35000, g.avg)) - Math.log(35000)) / (Math.log(400000) - Math.log(35000)) * 100)),
+    color: payColor(g.avg, 0.8)
+  })))}</div>`;
+
+  let totalWages = 0;
+  for (const d of data) { if (d.pay != null && d.jobs) totalWages += d.pay * d.jobs; }
+  document.getElementById("block7").innerHTML = `<h3>年薪资总额</h3>
+    <div class="stat-big">${(totalWages / 1e12).toFixed(1)}万亿</div>
+    <div class="stat-label">覆盖职业估算</div>`;
+}
+
+function updateEduStats(totalJobs) {
+  let bsJobs = 0;
+  for (const d of data) {
+    if (d.jobs && ["本科", "硕士", "博士"].includes(d.education)) bsJobs += d.jobs;
+  }
+  document.getElementById("block2").innerHTML = `<h3>本科及以上</h3>
+    <div class="stat-big"><span style="color:${eduColor(3, 1)}">${(bsJobs / totalJobs * 100).toFixed(0)}%</span></div>
+    <div class="stat-label">占比</div>`;
+
+  const groups = EDU_GROUPS.map((g, i) => {
+    let jobs = 0;
+    for (const d of data) { if (d.jobs && g.match.includes(d.education)) jobs += d.jobs; }
+    return { ...g, jobs, idx: i };
+  });
+  const maxH = Math.max(...groups.map(g => g.jobs));
+  document.getElementById("block3").innerHTML = `<h3>学历分布</h3>
+    <div class="histogram">${groups.map(g => `<div class="bar" style="height:${Math.max(2, maxH > 0 ? g.jobs / maxH * 100 : 0)}%;background:${eduColor(g.idx, 0.7)}"></div>`).join("")}</div>
+    <div class="hist-labels"><span>高中</span><span>本科</span><span>博士</span></div>`;
+
+  const tiers = groups.map((g, i) => ({ label: g.label, jobs: g.jobs, color: eduColor(i, 1) }));
+  document.getElementById("block4").innerHTML = `<h3>学历分层</h3><div class="tier-bar">${renderTiers(tiers, totalJobs)}</div>`;
+
+  const payByEdu = weightedAvgByGroups(EDU_GROUPS, (d, g) => g.match.includes(d.education), d => d.pay);
+  document.getElementById("block5").innerHTML = `<h3>按学历看薪资</h3><div class="hbar-chart">${renderHbars(payByEdu.map(g => ({
+    label: g.label, val: formatPay(g.avg),
+    pct: Math.max(0, Math.min(100, (Math.log(Math.max(35000, g.avg)) - Math.log(35000)) / (Math.log(400000) - Math.log(35000)) * 100)),
+    color: payColor(g.avg, 0.8)
+  })))}</div>`;
+
+  const aiByEdu = weightedAvgByGroups(EDU_GROUPS, (d, g) => g.match.includes(d.education), d => d.ai_productivity);
+  document.getElementById("block6").innerHTML = `<h3>按学历看AI提升</h3><div class="hbar-chart">${renderHbars(aiByEdu.map(g => ({
+    label: g.label, val: g.avg.toFixed(1), pct: g.avg / 10 * 100, color: aiColor(g.avg, 0.8)
+  })))}</div>`;
+
+  let noDeg = 0;
+  for (const d of data) {
+    if (d.jobs && ["无学历要求", "高中/中专"].includes(d.education)) noDeg += d.jobs;
+  }
+  document.getElementById("block7").innerHTML = `<h3>无学历 / 高中</h3>
+    <div class="stat-big">${formatNumber(noDeg)}</div>
+    <div class="stat-label">无学历要求</div>`;
+}
+
+// ── Events ─────────────────────────────────────────────────────────────
+
+canvas.addEventListener("mousemove", (e) => {
+  const hit = hitTest(e.clientX, e.clientY);
+  if (hit !== hovered) { hovered = hit; draw(); }
+  if (hovered) { showTooltip(hovered, e.clientX, e.clientY); canvas.style.cursor = "pointer"; }
+  else { hideTooltip(); canvas.style.cursor = "default"; }
+});
+canvas.addEventListener("click", (e) => {
+  const hit = hitTest(e.clientX, e.clientY);
+  if (hit) showDetail(hit);
+});
+canvas.addEventListener("mouseleave", () => { hovered = null; hideTooltip(); draw(); });
+function resize() { dpr = window.devicePixelRatio || 1; layout(); draw(); }
+
+// ── Legend ────────────────────────────────────────────────────────
+
+const LEGEND_CONFIG = {
+  ai_productivity: { low: "低受益", high: "高受益" },
+  pay: { low: "3.5万", high: "40万" },
+  education: { low: "无学历", high: "博士" },
+};
+
+function drawGradientLegend() {
+  const c = document.getElementById("gradientLegend");
+  const gctx = c.getContext("2d");
+  for (let x = 0; x < 80; x++) {
+    const t = x / 79;
+    if (colorMode === "pay") gctx.fillStyle = payCSS(t, 1);
+    else gctx.fillStyle = benefitCSS(t, 1);
+    gctx.fillRect(x, 0, 1, 8);
+  }
+  const cfg = LEGEND_CONFIG[colorMode];
+  document.getElementById("legendLow").textContent = cfg.low;
+  document.getElementById("legendHigh").textContent = cfg.high;
+}
+
+// ── Layer toggle ─────────────────────────────────────────────────────
+
+document.getElementById("colorToggle").addEventListener("click", (e) => {
+  const btn = e.target.closest("button");
+  if (!btn || !btn.dataset.mode) return;
+  colorMode = btn.dataset.mode;
+  document.querySelectorAll("#colorToggle button").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  updateStats();
+  drawGradientLegend();
+  draw();
+  requestAnimationFrame(resize);
+});
+
+// Click outside detail panel to close
+document.addEventListener("click", (e) => {
+  const panel = document.getElementById("detailPanel");
+  if (panel.classList.contains("open") && !panel.contains(e.target) && !canvas.contains(e.target)) {
+    closeDetail();
+  }
+});
+
+// ── Load ───────────────────────────────────────────────────────────────
+
+fetch("data.json")
+  .then(r => r.json())
+  .then(d => {
+    data = d;
+    updateStats();
+    drawGradientLegend();
+    resize();
+  });
+
+window.addEventListener("resize", resize);
+</script>
+</body>
+</html>
